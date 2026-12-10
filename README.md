@@ -1,89 +1,66 @@
-# 🥖 PanKira AI – Predicción de Demanda de Pan con IA
+# PanKira AI
 
-El proyecto **PanKira AI** es una solución basada en inteligencia artificial que ayuda a la panadería **PANKIRA** a predecir cuántas unidades de pan hornear cada día, según el **clima** y el **día de la semana**.
+Predicción de demanda diaria para la panadería **PANKIRA**. La app sugiere cuántas unidades de cada tipo de pan hornear según el **día de la semana** y el **clima**, y recomienda ofertas cuando la demanda proyectada cae frente al promedio histórico.
 
-Este proyecto fue desarrollado como parte de una tarea universitaria de la materia **Simulación Informática** (Vertiente 2: Uso interno de la IA).
+Proyecto de la materia **Simulación Informática** (vertiente de uso interno de la IA).
 
-##  ¿Qué hace?
+## Tipos de pan
 
-PanKira AI utiliza **modelos de redes neuronales** entrenados con un dataset simulado de ventas para predecir la demanda de diferentes tipos de pan:
+Canilla, francés, colombiano, sobao, dulce, de coco y de arequipe. Cada uno tiene su propio modelo entrenado en `models/`.
 
-- Pan Canilla  
-- Pan Francés  
-- Pan Colombiano  
-- Pan Sobao  
-- Pan Dulce  
-- Pan de Coco  
-- Pan de Arequipe  
+## Cómo funciona
 
-El usuario ingresa el **día** y el **clima**, y el sistema sugiere cuántas unidades hornear de cada tipo de pan.  
-Además, el sistema analiza las predicciones y compara con los promedios históricos para recomendar ofertas en caso de bajas significativas en la demanda proyectada.
+1. `main.py` abre una GUI en CustomTkinter donde se elige día, clima y tipo de pan.
+2. Cada tipo de pan usa un modelo Keras entrenado con un dataset simulado de un año de ventas.
+3. `analisis_ofertas.py` compara la predicción con el promedio histórico y `interpretar_ofertas.py` la convierte en recomendaciones.
+4. `menu.py` centraliza la navegación de la app.
 
-## ¿Cómo funciona?
+## Stack
 
-1. **Dataset simulado**  
-   Se crea un archivo CSV con ventas diarias de pan durante un año, teniendo en cuenta factores como clima, día de la semana y tipo de pan.
+- Python 3
+- TensorFlow / Keras
+- scikit-learn, pandas, joblib
+- CustomTkinter
+- Matplotlib
 
-2. **Entrenamiento de modelos**  
-   Cada tipo de pan tiene su propio modelo de red neuronal entrenado con TensorFlow/Keras. Los modelos se guardan en la carpeta `models/`.
+## Estructura
 
-3. **Interfaz gráfica (GUI)**  
-   Una app en `Python` con **CustomTkinter** permite al panadero seleccionar el día, el clima y el tipo de pan. La app devuelve una predicción de demanda al instante.  
-   Además, el análisis incluye el día y el clima seleccionados en los resultados mostrados, y sugiere ofertas si las ventas proyectadas son significativamente más bajas que los promedios históricos.
-
-## Estructura del proyecto
-
-```bash
-PankiraAI/
-│
-├── models/ # Carpeta donde se guardan los modelos y escaladores
-│ ├── modelo_Pan_Frances_Cantidad.keras
-│ ├── scaler_X_Pan_Frances_Cantidad.pkl
-│ └── ...
-├── assets/ 
-│ ├── panKira.jpg
-│ ├── logoPanKira.jpg
-├── entrenar_y_guardar.py # Script para entrenar los modelos
-├── interpretar_ofertas.py # Lógica para interpretar ofertas
-├── analisis_ofertas.py # Lógica para analizar y recomendar ofertas
-├── main.py # Interfaz de predicción
-├── menu.py # Menú principal de la app
-└── pankira.csv # Dataset simulado
+```
+main.py               # punto de entrada de la GUI
+menu.py               # menú principal
+entrenar_y_guardar.py # entrena y guarda un modelo por tipo de pan
+analisis_ofertas.py   # compara predicción vs histórico
+interpretar_ofertas.py# traduce el análisis a recomendaciones
+models/               # modelos .keras y escaladores
+pankira.csv           # dataset simulado
+assets/
+requirements.txt
 ```
 
-## ¿Cómo ejecutar?
-
-### 1. Instala los requerimientos
-
-Asegúrate de tener Python 3.8+ instalado. Luego, instala las librerías necesarias:
+## Instalación
 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Entrena los modelos (opcional, ya están generados)
+TensorFlow es una dependencia pesada; en Windows conviene usar Python 3.10–3.12.
+
+## Ejecución
+
+```bash
+python main.py
+```
+
+Para reentrenar los modelos:
 
 ```bash
 python entrenar_y_guardar.py
 ```
-Esto generará los modelos entrenados en la carpeta models/.
 
-### 3. Ejecuta la aplicación
+## Notas
 
-```bash
-python menu.py
-```
-Se abrirá una app de escritorio donde puedes seleccionar día, clima y tipo de pan, y ver la predicción. Los resultados incluirán el día y el clima seleccionados, junto con recomendaciones de ofertas si son necesarias.
-
-## Créditos
-
-Desarrollado por: 
-
-* Magleo Medina, usuario en GitHub: MagleoMedina
-* Franmari Garcia, usuario en GitHub: franmariG
-* Mariannis Garcia, usuario en GitHub: angeles1107
-* Alanys Silva, usuario en GitHub: Piorka09
-
-**Materia**: Simulación Informática
-
-**Universidad**: Universidad Nacional Experimental de Guayana (Uneg)
+- El dataset es simulado, así que las predicciones ilustran el flujo, no ventas reales.
+- Los modelos entrenados se versionan en `models/`; puedes reemplazarlos sin tocar el código.
+- La recomendación de ofertas solo aparece cuando la predicción está por debajo del promedio histórico.
